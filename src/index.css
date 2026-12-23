@@ -1,0 +1,245 @@
+@import "tailwindcss";
+
+:root {
+  --pine: #10211A;
+  --moss: #1C3128;
+  --beige: #E6DAC0;
+  --sage: #A3AB94;
+  --brass: #B8944F;
+  --brass-lit: #D9BC7A;
+}
+
+@theme inline {
+  --color-pine: var(--pine);
+  --color-moss: var(--moss);
+  --color-beige: var(--beige);
+  --color-sage: var(--sage);
+  --color-brass: var(--brass);
+  --color-brass-lit: var(--brass-lit);
+  --font-display: "Big Shoulders Display", sans-serif;
+  --font-serif: "Fraunces", serif;
+  --font-sans: "Manrope", sans-serif;
+}
+
+html {
+  background-color: var(--pine);
+  color: var(--beige);
+  font-family: "Manrope", sans-serif;
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--pine);
+  color: var(--beige);
+  font-family: "Manrope", sans-serif;
+  font-size: 17px;
+  line-height: 1.65;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Editorial typography utility classes */
+.font-headline {
+  font-family: "Big Shoulders Display", sans-serif;
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 0.95;
+  text-wrap: balance;
+}
+
+.font-editorial {
+  font-family: "Fraunces", serif;
+  font-weight: 500;
+}
+
+.label-caps {
+  font-family: "Manrope", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  line-height: 1.3;
+}
+
+.prose-measure {
+  max-width: 65ch;
+}
+
+/* Hero & section responsive fluid headline scales */
+.hero-title {
+  font-size: clamp(3.5rem, 11vw, 9rem);
+}
+
+.section-title {
+  font-size: clamp(2.25rem, 6vw, 4.5rem);
+}
+
+/* Subtle film grain overlay across the page */
+.film-grain {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 220px 220px;
+}
+
+/* Subtle brass hairline dividers derived strictly from --brass */
+.brass-rule {
+  border-color: color-mix(in srgb, var(--brass) 35%, transparent);
+}
+
+.brass-rule-strong {
+  border-color: var(--brass);
+}
+
+/* Scrims strictly derived from --pine */
+.hero-scrim {
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--pine) 92%, transparent) 0%,
+    color-mix(in srgb, var(--pine) 72%, transparent) 46%,
+    color-mix(in srgb, var(--pine) 35%, transparent) 100%
+  );
+}
+
+.hero-vignette {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--pine) 68%, transparent) 0%,
+    transparent 28%,
+    transparent 68%,
+    var(--pine) 100%
+  );
+}
+
+.image-scrim-bottom {
+  background: linear-gradient(
+    180deg,
+    transparent 45%,
+    color-mix(in srgb, var(--pine) 88%, transparent) 100%
+  );
+}
+
+/* Gold sparkle reserved strictly for hero headline & highlighted plan */
+@keyframes sparkleDrift {
+  0%, 100% {
+    opacity: 0.22;
+    transform: translate3d(0, 0, 0) scale(0.9);
+  }
+  50% {
+    opacity: 0.9;
+    transform: translate3d(0, -3px, 0) scale(1.15);
+  }
+}
+
+.sparkle-dot {
+  background-color: var(--brass-lit);
+  border-radius: 9999px;
+  animation: sparkleDrift var(--dur, 4.8s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+/* Subtle hero image zoom */
+@keyframes heroSlowZoom {
+  0% {
+    transform: scale(1.0);
+  }
+  100% {
+    transform: scale(1.07);
+  }
+}
+
+.hero-bg-zoom {
+  animation: heroSlowZoom 22s ease-out forwards;
+}
+
+/* Focus visible styling */
+:focus-visible {
+  outline: 2px solid var(--brass-lit);
+  outline-offset: 2px;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .sparkle-dot,
+  .hero-bg-zoom {
+    animation: none !important;
+  }
+}
+
+/* Custom range slider styled strictly with palette variables */
+input[type="range"].brass-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 2px;
+  background: color-mix(in srgb, var(--brass) 40%, transparent);
+  cursor: pointer;
+}
+
+input[type="range"].brass-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 2px;
+  background: var(--brass);
+  border: 1px solid var(--pine);
+  transition: background-color 180ms ease;
+}
+
+input[type="range"].brass-range::-webkit-slider-thumb:hover {
+  background: var(--brass-lit);
+}
+
+input[type="range"].brass-range::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 2px;
+  background: var(--brass);
+  border: 1px solid var(--pine);
+  transition: background-color 180ms ease;
+}
+
+input[type="range"].brass-range::-moz-range-thumb:hover {
+  background: var(--brass-lit);
+}
+
+/* Custom editorial scrollbar strictly using palette variables */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--brass) 65%, var(--moss)) var(--pine);
+}
+
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--pine);
+  border-left: 1px solid color-mix(in srgb, var(--moss) 85%, transparent);
+}
+
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--brass) 60%, var(--moss));
+  border: 2px solid var(--pine);
+  border-radius: 4px;
+  transition: background-color 180ms ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--brass-lit);
+}
+
+::-webkit-scrollbar-corner {
+  background: var(--pine);
+}

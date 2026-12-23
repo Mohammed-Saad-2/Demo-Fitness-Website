@@ -1,0 +1,6 @@
+{
+  "name": "Ironwood Fitness",
+  "description": "Strength, conditioning, and personal training club in Manipur. Book a complimentary trial session.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
